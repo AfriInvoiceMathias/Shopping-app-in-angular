@@ -18,7 +18,7 @@ export class CheckoutPageComponent {
 
   get subtotal() {
     return this.cart.reduce(
-      (sum: number, item: any) => sum + item.qty * 100,
+      (sum: number, item: any) => sum + item.qty * item.price,
       0,
     );
   }
