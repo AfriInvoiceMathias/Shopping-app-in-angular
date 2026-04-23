@@ -1,0 +1,32 @@
+<div class="checkout-page">
+  <h1>Checkout</h1>
+
+  <div class="checkout-grid">
+    <section>
+      <h2>Delivery Details</h2>
+
+      <input [(ngModel)]="name" placeholder="Full Name" />
+      <input [(ngModel)]="phone" placeholder="Phone Number" />
+      <textarea [(ngModel)]="address" placeholder="Address"></textarea>
+
+      <input [(ngModel)]="discount" placeholder="Discount Code" />
+    </section>
+
+    <section>
+      <h2>Order Summary</h2>
+
+      @for (item of cart; track item.id) {
+        <div class="summary-row">
+          <span>{{ item.name }} x {{ item.qty }}</span>
+          <span>₦{{ item.qty * 100 }}</span>
+        </div>
+      }
+
+      <hr />
+
+      <p>Subtotal: ₦{{ subtotal }}</p>
+      <p>Total: ₦{{ total }}</p>
+      <button>Place Order</button>
+    </section>
+  </div>
+</div>

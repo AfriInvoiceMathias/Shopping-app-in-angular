@@ -1,0 +1,84 @@
+<main class="shop-page">
+  <section class="shop-container">
+    <header class="shop-header">
+      <h1>{{ title }}</h1>
+
+      <button class="floating-cart" (click)="openCart()">
+        🛒 {{ totalCartItems }}
+      </button>
+    </header>
+
+    <!-- Products -->
+    <section class="products-section">
+      <div class="card-grid">
+        @for (item of displayedItems; track item.id) {
+          <article class="card">
+            <img [src]="item.url" [alt]="item.name" />
+
+            <div class="card-body">
+              <span class="category">{{ item.category }}</span>
+
+              <h3>{{ item.name }}</h3>
+
+              <p>{{ item.description }}</p>
+
+              <p>Price: ₦{{ item.price }}</p>
+
+              <p>Stock: {{ item.Quantity }}</p>
+
+              <button class="btn" (click)="addToCart(item)">+</button>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (visibleItems < ShopListItems.length) {
+        <button class="see-more" (click)="seeMore()">See More</button>
+      }
+    </section>
+  </section>
+</main>
+
+<!-- Cart Modal -->
+@if (isCartOpen) {
+  <div class="cart-overlay">
+    <div class="modal-backdrop" (click)="closeCart()"></div>
+
+    <div class="cart-modal">
+      @if (cart.length > 0) {
+        <section>
+          <button (click)="prevCartImage()">‹</button>
+
+          <img
+            [src]="cart[cartCarouselIndex].url"
+            [alt]="cart[cartCarouselIndex].name"
+          />
+
+          <button (click)="nextCartImage()">›</button>
+        </section>
+      }
+
+      <h2>Your Cart</h2>
+
+      @for (item of cart; track item.id) {
+        <div class="cart-row">
+          <span>{{ item.name }}</span>
+
+          <div class="qty-box">
+            <button (click)="decrease(item)">-</button>
+            <span>{{ item.qty }}</span>
+            <button (click)="increase(item)">+</button>
+          </div>
+        </div>
+      }
+
+      <p class="total">Total: ₦{{ totalPrice }}</p>
+
+      <button class="btn" (click)="checkout()">Checkout</button>
+
+      <button class="close-btn" (click)="closeCart()">Close</button>
+    </div>
+  </div>
+}
+
+<router-outlet></router-outlet>
